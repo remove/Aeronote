@@ -19,7 +19,8 @@ configuration:
       header:
         name: DM Serif Display
         weights: [400]
-      body: Bricolage Grotesque
+      # OG images use theme typography. The fonts block below keeps Bricolage Grotesque on the web.
+      body: Noto Sans SC
       code: JetBrains Mono
     colors:
       lightMode:
