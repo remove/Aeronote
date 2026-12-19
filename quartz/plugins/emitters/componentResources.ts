@@ -7,6 +7,8 @@ import { emitStaticAssets } from "./staticAssets"
 import spaRouterScript from "../../components/scripts/spa.inline"
 // @ts-ignore
 import popoverScript from "../../components/scripts/popover.inline"
+// @ts-ignore
+import prefetchScript from "../../components/scripts/prefetch.inline"
 import baseStyles from "../../styles/base.scss"
 import customStyles from "../../styles/custom.scss"
 import popoverStyle from "../../components/styles/popover.scss"
@@ -23,6 +25,7 @@ import {
 import { Features, transform } from "lightningcss"
 import { transform as transpile } from "esbuild"
 import { write } from "./helpers"
+import { componentStylesheet } from "../../util/componentCss"
 
 /**
  * Content hash for cache-busting file names (`postscript-<hash>.js`). Not a password or security
@@ -37,6 +40,8 @@ type ComponentResources = {
   beforeDOMLoaded: string[]
   afterDOMLoaded: string[]
   componentCssStrings: Set<string>
+  /** Component CSS → the component that brought it, to name it in warnings. */
+  cssOwners: Map<string, string>
 }
 
 function getComponentResources(ctx: BuildCtx): ComponentResources {
@@ -59,9 +64,13 @@ function getComponentResources(ctx: BuildCtx): ComponentResources {
     afterDOMLoaded: new Set<string>(),
   }
 
+  const cssOwners = new Map<string, string>()
   for (const component of allComponents) {
     const { css, beforeDOMLoaded, afterDOMLoaded } = component
-    for (const c of normalizeResource(css)) componentResources.css.add(c)
+    for (const c of normalizeResource(css)) {
+      componentResources.css.add(c)
+      if (!cssOwners.has(c)) cssOwners.set(c, component.displayName ?? component.name ?? "")
+    }
     for (const b of normalizeResource(beforeDOMLoaded)) componentResources.beforeDOMLoaded.add(b)
     for (const a of normalizeResource(afterDOMLoaded)) componentResources.afterDOMLoaded.add(a)
   }
@@ -71,6 +80,7 @@ function getComponentResources(ctx: BuildCtx): ComponentResources {
     beforeDOMLoaded: [...componentResources.beforeDOMLoaded],
     afterDOMLoaded: [...componentResources.afterDOMLoaded],
     componentCssStrings: new Set(componentResources.css),
+    cssOwners,
   }
 }
 
@@ -270,6 +280,18 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
     `)
   }
 
+  // Prefetching (before the router or the no-SPA shim: both dispatch the first `nav`). Its
+  // settings lead the same script, since the other scripts load in parallel.
+  // (`prefetch: false` in YAML means off as well)
+  const prefetch = (cfg.prefetch as unknown) === false ? "off" : (cfg.prefetch ?? "viewport")
+  if (prefetch !== "off") {
+    componentResources.afterDOMLoaded.push(
+      `window.__quartzPrefetchMode = ${js(prefetch)};\n` +
+        `window.__quartzSpa = ${cfg.enableSPA ? "true" : "false"};\n` +
+        prefetchScript,
+    )
+  }
+
   if (cfg.enableSPA) {
     componentResources.afterDOMLoaded.push(spaRouterScript)
   } else {
@@ -292,8 +314,10 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
       // component specific scripts and styles
       const componentResources = getComponentResources(ctx)
       let googleFontsStyleSheet = ""
-      if (cfg.theme.fontOrigin === "local") {
-        // let the user do it themselves in css
+      // the Fonts plugin (configuration.fonts, on by default) loads the fonts itself
+      const fontsPluginOn = ctx.cfg.plugins.emitters.some((e) => e.name === "Fonts")
+      if (cfg.theme.fontOrigin === "local" || fontsPluginOn) {
+        // nothing to load here: the user provides the fonts in css, or the Fonts plugin loads them
       } else if (cfg.theme.fontOrigin === "googleFonts" && !cfg.theme.cdnCaching) {
         // when cdnCaching is true, we link to google fonts in Head.tsx
         const theme = ctx.cfg.configuration.theme
@@ -416,23 +440,22 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
         include: Features.MediaQueries,
       }).code.toString()
 
+      // All component styles go into one stylesheet, in their order, in one
+      // `quartz-base` layer: a file per component meant ~20 render-blocking
+      // requests per page, many for a few hundred bytes.
       const cssStringToFilename = new Map<string, string>()
-      for (const cssString of componentResources.componentCssStrings) {
-        if (cssStringToFilename.has(cssString)) continue
-
-        const wrapped = `@layer quartz-base {\n${cssString}\n}`
-        const minified = transform({
-          filename: "component.css",
-          code: Buffer.from(wrapped),
-          minify: true,
-          targets: lightningTargets,
-          include: Features.MediaQueries,
-        }).code.toString()
+      const componentCss = [...componentResources.componentCssStrings]
+      if (componentCss.length > 0) {
+        const minified = componentStylesheet(
+          componentCss,
+          (c) => componentResources.cssOwners.get(c),
+          lightningTargets,
+        )
 
         const hash = hashContent(minified)
         const slug = `component-${hash}`
         const filename = `${slug}.css`
-        cssStringToFilename.set(cssString, filename)
+        for (const cssString of componentCss) cssStringToFilename.set(cssString, filename)
 
         yield write({
           ctx,

@@ -13,8 +13,6 @@ configuration:
     - templates
     - .obsidian
   theme:
-    # Font loading is handled by the Quartz Fonts plugin below so the head does not
-    # inject a second duplicate Google Fonts stylesheet.
     fontOrigin: local
     cdnCaching: true
     typography:
@@ -49,6 +47,16 @@ configuration:
   contentIndex:
     enableSiteMap: true
     enableRSS: true
+  fonts:
+    fontOrigin: googleFonts
+    title:
+      name: DM Serif Display
+      weights: [400]
+    header:
+      name: DM Serif Display
+      weights: [400]
+    body: Bricolage Grotesque
+    code: JetBrains Mono
 plugins:
   - source: "@quartz-community/created-modified-date"
     enabled: true
@@ -72,10 +80,10 @@ plugins:
     options:
       enableInHtmlEmbed: false
       enableCheckbox: true
-    order: 30
+    order: 40
   - source: "@quartz-community/github-flavored-markdown"
     enabled: true
-    order: 40
+    order: 30
   - source: "@quartz-community/table-of-contents"
     enabled: true
     order: 50
@@ -93,27 +101,12 @@ plugins:
   - source: "@quartz-community/citations"
     enabled: false
     order: 85
-  - source: "@quartz-community/hard-line-breaks"
-    enabled: false
-    order: 90
   - source: "@quartz-community/ox-hugo"
     enabled: false
     order: 91
   - source: "@quartz-community/roam"
     enabled: false
     order: 92
-  - source: "@quartz-community/quartz-fonts"
-    enabled: true
-    options:
-      fontOrigin: googleFonts
-      title:
-        name: DM Serif Display
-        weights: [400]
-      header:
-        name: DM Serif Display
-        weights: [400]
-      body: Bricolage Grotesque
-      code: JetBrains Mono
   - source: "@quartz-community/explicit-publish"
     enabled: false
   - source: "@quartz-community/unlisted-pages"
@@ -226,18 +219,7 @@ plugins:
     layout:
       position: left
       priority: 20
-      display: desktop-only
-  - source: "@quartz-community/recent-notes"
-    enabled: true
-    options:
-      title: Recent Notes
-      limit: 5
-      linkToMore: false
-      showTags: true
-    layout:
-      position: afterBody
-      priority: 20
-      display: mobile-only
+      display: all
   - source: "@quartz-community/spacer"
     enabled: false
     options: {}
@@ -257,8 +239,6 @@ plugins:
         - aliases
       excludedProperties: []
       hidePropertiesView: false
-      delimiters: ---
-      language: yaml
     order: 5
     layout:
       position: beforeBody

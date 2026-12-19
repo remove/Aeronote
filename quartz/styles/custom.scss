@@ -43,14 +43,20 @@ body {
 }
 
 @media all and ($mobile) {
-  .sidebar.left {
-    align-items: center;
-    gap: 0;
-    padding-top: 2rem;
-  }
+  // Use one Recent Notes instance. On phones the toolbar stays above the
+  // article and the list occupies the unused right sidebar row below it.
+  #quartz-body .sidebar.left {
+    display: contents;
 
-  .sidebar.left > .flex-component {
-    width: 100%;
+    & > .flex-component {
+      grid-area: grid-sidebar-left;
+      padding-top: 2rem;
+    }
+
+    & > .recent-notes {
+      grid-area: grid-sidebar-right;
+      min-width: 0;
+    }
   }
 
   .sidebar.left .page-title {
@@ -143,7 +149,8 @@ article {
     line-height: 1.6rem;
   }
 
-  & > h1 {
+  & > h1,
+  & > .el-h1 > h1 {
     font-size: 2rem;
     line-height: normal;
   }
@@ -283,11 +290,12 @@ li.section-li {
 
 // Keep list-page rows compact and aligned with the reference hierarchy.
 .section h3,
+li.section-li > .section > .desc > h2,
 .section > .tags {
   margin: 0;
 }
 
-li.section-li > .section > .desc > h3 > a {
+li.section-li > .section > .desc > h2 > a {
   background-color: transparent;
 }
 
@@ -325,7 +333,7 @@ footer ul {
 
 @media all and ($mobile) {
   // The reference collapses its auxiliary desktop column completely on mobile.
-  .sidebar.right {
+  #quartz-body .sidebar.right {
     display: none;
   }
 
