@@ -4,8 +4,8 @@ title: Aeronote
 description: 欢迎来到 Aeronote。Do not go gentle into that good night.
 lang: zh-CN
 quartz-properties: false
-created: 2026-12-19T16:10:47.206Z
-modified: 2026-12-19T16:10:47.207Z
+created: 2026-12-19T16:18:03.272Z
+modified: 2026-12-19T16:18:03.272Z
 ---
 
 
@@ -130,6 +130,9 @@ body[data-slug='index'], .ah {
 @keyframes ah-wait { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ah-shake { 0% { transform: translate(3px, 0); } 50% { transform: translate(4px, 0); } }
 @media (max-width: 800px) { .ah-say { transform: scale(1.3); } } @media (max-width: 480px) { .ah-say { transform: scale(1.5); } }
+/* 窄手机：靠左的无人机和几个气泡往里挪，免得被屏幕边切掉 */
+@media (max-width: 480px) { .ah-scene { --bx: max(0px, 241px - 60vw); } .ah-egg-corn .ah-in, .ah-egg-corn .ah-say, .ah-egg-book .ah-say, .ah-egg-worm .ah-say { translate: var(--bx) 0; } }
+@media (max-width: 480px) and (min-resolution: 1.9dppx) and (max-resolution: 2.1dppx) { .ah-scene { --bx: max(0px, 243px - 66.7vw); } }
 .popover .ah-hit { pointer-events: none; }
 /* 手写字 */
 .ah .ah-words p, .ah .ah-tip { margin: 0; font-family: var(--hand); color: var(--dark); }
@@ -203,8 +206,8 @@ body[data-slug='index'] .recent-li:nth-child(1 of :not(:has(.desc a[href$='/']))
   .ah { --lu: 3px; } .ah .ah-hi { font-size: 32px; } .ah .ah-words .ah-sub { font-size: 27px; } .ah .ah-words .ah-by { font-size: 17px; } .ah-stroke { width: 210px; }
   .ah-words { position: static; order: -1; padding-top: 52px; }
   .ah-scene { position: static; width: 600px; height: 268px; margin: 10px -12px 0 0; align-self: flex-end; }
-  .ah-sky { overflow: hidden; overflow: clip; overflow-clip-margin: 20px; }
-  .ah .ah-tip { font-size: 20px; }
+  .ah-sky { margin: 0 -20px; padding: 0 20px; overflow: hidden; overflow: clip visible; }
+  .ah .ah-tip { font-size: 20px; right: 54px; }
   .ah .ah-more, .ah a.ah-more:hover { bottom: auto; position: absolute; top: calc(100% + 46px); font-size: 24px; }
   body[data-slug='index'] #quartz-root #quartz-body .recent-notes { --r: 40px; padding-left: 46px; background-position: 34px 0, 0 0; }
   body[data-slug='index'] .recent-notes > h3 { font-size: 29px; line-height: 40px; }
