@@ -4,8 +4,8 @@ title: Aeronote
 description: 欢迎来到 Aeronote。Do not go gentle into that good night.
 lang: zh-CN
 quartz-properties: false
-created: 2026-12-19T16:02:29.224Z
-modified: 2026-12-19T16:02:29.224Z
+created: 2026-12-19T16:10:47.206Z
+modified: 2026-12-19T16:10:47.207Z
 ---
 
 
@@ -100,7 +100,10 @@ body[data-slug='index'], .ah {
 /* 时钟的冒号 1.25 秒跳一次：配乐里每一声滴答，地球就过去一天 */
 .ah-colon { animation: ah-blink 1.25s step-end infinite; }
 .ah-egg-clock:hover .ah-k0 { animation: ah-quarter .72s step-end infinite; } .ah-egg-clock:hover .ah-k1 { animation: ah-quarter .72s step-end -.54s infinite; } .ah-egg-clock:hover .ah-k2 { animation: ah-quarter .72s step-end -.36s infinite; } .ah-egg-clock:hover .ah-k3 { animation: ah-quarter .72s step-end -.18s infinite; }
-.ah-egg-corn:hover .ah-drone { animation: ah-pass 1.6s linear both, ah-glide 3.2s steps(4) 1.6s infinite alternate; } @keyframes ah-pass { from { transform: translateX(-40px); opacity: 0; } 25% { opacity: 1; } } @keyframes ah-glide { to { transform: translateX(4px); } }
+.ah-say { transition: opacity .18s; } .ah-egg:hover .ah-say, .ah-scene:has(.ah-drift1:hover) .ah-egg-c1 .ah-say, .ah-scene:has(.ah-drift2:hover) .ah-egg-c2 .ah-say, .ah-scene:has(.ah-ship:hover) .ah-egg-ship .ah-say { transition: opacity .45s ease-out; }
+/* 无人机：在玉米地上方慢慢显现，气泡晚一点跟上；移开后一起淡出 */
+.ah-egg-corn .ah-in { transition: opacity .5s; } .ah-egg-corn:hover .ah-in { transition: opacity 1.4s ease-in-out; } .ah-egg-corn:hover .ah-say { transition: opacity .7s ease-out .5s; }
+.ah-drone { animation: ah-glide 3.2s steps(4) infinite alternate; } @keyframes ah-glide { to { transform: translateX(4px); } }
 .ah-egg-mail:hover .ah-v0 { animation: ah-rise .3s steps(4) both; } .ah-egg-mail:hover .ah-v1 { animation: ah-rise .3s steps(4) .15s both; } .ah-egg-mail:hover .ah-v2 { animation: ah-rise .3s steps(4) .3s both; }
 .ah-scene:has(.ah-egg-book:hover) .ah-book1 { animation: ah-knock .5s step-end 2; } .ah-scene:has(.ah-egg-book:hover) .ah-book2 { animation: ah-knock .5s step-end .25s 2; }
 .ah-egg-ball:hover .ah-ball path { animation: ah-homer 1.1s steps(22) both; }
