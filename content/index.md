@@ -4,8 +4,8 @@ title: Aeronote
 description: 欢迎来到 Aeronote。Do not go gentle into that good night.
 lang: zh-CN
 quartz-properties: false
-created: 2026-12-20T11:22:05.405Z
-modified: 2026-12-20T11:22:05.405Z
+created: 2026-12-20T11:30:44.779Z
+modified: 2026-12-20T11:30:44.779Z
 ---
 
 
@@ -97,7 +97,8 @@ body[data-slug='index'], .ah {
 [saved-theme='dark'] .ah-egg-sun, [saved-theme='dark'] .ah-fog .ah-hit { display: none; } .ah-egg-hole, .ah-egg-worm { display: none; } [saved-theme='dark'] .ah-egg-hole, [saved-theme='dark'] .ah-egg-worm { display: inline; }
 .ah-t1, .ah-t2, .ah-k1, .ah-k2, .ah-k3 { opacity: 0; }
 .ah-egg-mon:hover .ah-t0 { animation: ah-third 1.2s step-end infinite; } .ah-egg-mon:hover .ah-t1 { animation: ah-third 1.2s step-end -.8s infinite; } .ah-egg-mon:hover .ah-t2 { animation: ah-third 1.2s step-end -.4s infinite; }
-/* 小钟走访客自己的时间：靠最后那行 link 里的 onload；删掉那一行就一直停在 09:41 */
+/* 小钟走访客自己的时间：靠最后那行 iframe（看不见）；删掉那一行就一直停在 09:41 */
+.ah .ah-run { display: none; }
 /* 时钟的冒号 1.25 秒跳一次：配乐里每一声滴答，地球就过去一天 */
 .ah-colon { animation: ah-blink 1.25s step-end infinite; }
 .ah-egg-clock:hover .ah-k0 { animation: ah-quarter .72s step-end infinite; } .ah-egg-clock:hover .ah-k1 { animation: ah-quarter .72s step-end -.54s infinite; } .ah-egg-clock:hover .ah-k2 { animation: ah-quarter .72s step-end -.36s infinite; } .ah-egg-clock:hover .ah-k3 { animation: ah-quarter .72s step-end -.18s infinite; }
@@ -281,5 +282,5 @@ body[data-slug='index'] .recent-li:nth-child(1 of :not(:has(.desc a[href$='/']))
 <div class="ah-tip" aria-hidden="true"><span class="ah-d">按一下，走进良夜</span><span class="ah-n">按一下，回到白天</span><svg viewBox="0 0 26 28" width="26" height="28"><path d="M2 23C12 24 20 17 19 4M13 10C16 8 18 6 19 3C21 6 22 8 25 10"/></svg></div>
 </div>
 <a class="ah-more" href="/article/">全部文章<span><svg viewBox="0 0 30 18" width="30" height="18" aria-hidden="true"><path d="M2 10C10 8 18 9 27 9M20 3C22 6 24 8 28 9C24 10 21 12 19 16"/></svg></span></a>
-<link rel="stylesheet" href="data:text/css,.ah-time{}" onload="(function t(){var e=document.querySelectorAll('.ah-time'),n=new Date(),d='',f='75557111117174771717557117471774757711117575775717';clearTimeout(window.ahClock);if(!e.length)return;[n.getHours()/10,n.getHours(),n.getMinutes()/10,n.getMinutes()].forEach(function(v,i){for(var k=0;15>k;k++)if(Math.floor(f[Math.floor(v)%10*5+Math.floor(k/3)]/[4,2,1][k%3])%2)d+='M'+([186,190,196,200][i]+k%3)+' '+(70+Math.floor(k/3))+'h1'});e.forEach(function(p){p.setAttribute('d',d)});window.ahClock=setTimeout(t,Math.min(5000,60020-n%60000))})()">
+<iframe class="ah-run" title="clock" tabindex="-1" aria-hidden="true" srcdoc="&lt;script&gt;(function t(){var n=new Date(),d='',f='75557111117174771717557117471774757711117575775717';[n.getHours()/10,n.getHours(),n.getMinutes()/10,n.getMinutes()].forEach(function(v,i){for(var k=0;k!=15;k++)if(Math.floor(f[Math.floor(v)%10*5+Math.floor(k/3)]/[4,2,1][k%3])%2)d+='M'+([186,190,196,200][i]+k%3)+' '+(70+Math.floor(k/3))+'h1'});parent.document.querySelectorAll('.ah-time').forEach(function(p){p.setAttribute('d',d)});setTimeout(t,Math.min(5000,60020-n%60000))})()&lt;/script&gt;"></iframe>
 </div>
