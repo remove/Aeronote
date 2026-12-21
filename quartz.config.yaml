@@ -14,7 +14,6 @@ configuration:
     - .obsidian
   theme:
     fontOrigin: local
-    cdnCaching: true
     typography:
       header:
         name: DM Serif Display
@@ -49,7 +48,8 @@ configuration:
     enableSiteMap: true
     enableRSS: true
   fonts:
-    fontOrigin: googleFonts
+    # Web fonts are served as WOFF2 subsets declared in styles/_webfonts.scss.
+    fontOrigin: local
     title:
       name: DM Serif Display
       weights: [400]
